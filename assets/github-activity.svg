@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 280" role="img" aria-labelledby="title desc">
+<title id="title">GitHub repository activity</title>
+<desc id="desc">Public original repositories, stars, forks and primary language counts.</desc>
+<rect width="520" height="280" rx="16" fill="#0d1b2a"/>
+<g font-family="Arial,sans-serif" fill="#e9f3ff">
+<text x="20" y="31" font-size="20" font-weight="700">GitHub activity</text>
+<rect x="20" y="46" width="156" height="76" rx="10" fill="#172c40"/>
+<text x="32" y="70" font-size="16">Public originals</text>
+<text x="32" y="105" font-size="27" font-weight="700">22</text>
+<rect x="182" y="46" width="156" height="76" rx="10" fill="#172c40"/>
+<text x="194" y="70" font-size="16">Stars received</text>
+<text x="194" y="105" font-size="27" font-weight="700">13</text>
+<rect x="344" y="46" width="156" height="76" rx="10" fill="#172c40"/>
+<text x="356" y="70" font-size="16">Forks received</text>
+<text x="356" y="105" font-size="27" font-weight="700">2</text>
+<text x="20" y="150" font-size="16" font-weight="700">Primary languages</text>
+<text x="20" y="173" font-size="15">Jupyter Notebook</text>
+<text x="500" y="173" font-size="15" text-anchor="end">16</text>
+<text x="20" y="194" font-size="15">Python</text>
+<text x="500" y="194" font-size="15" text-anchor="end">4</text>
+<text x="20" y="215" font-size="15">HTML</text>
+<text x="500" y="215" font-size="15" text-anchor="end">1</text>
+<text x="20" y="236" font-size="15">JavaScript</text>
+<text x="500" y="236" font-size="15" text-anchor="end">1</text>
+<text x="20" y="262" font-size="14" fill="#b8cfe5">Updated 2026-12-11 UTC</text></g></svg>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 486 340" role="img" aria-label="Tools and technologies">
+  <rect width="486" height="340" rx="16" fill="#eaf2f9" />
+  <g font-family="Arial,sans-serif">
+    <g transform="translate(0 0)">
+      <rect x="12" y="12" width="148" height="76" rx="12" fill="#fff" stroke="#ccdae7" />
+      <rect x="24" y="28" width="42" height="42" rx="10" fill="#346c9b" />
+      <text x="45" y="54" font-size="17" text-anchor="middle" font-weight="bold" fill="#fff">PY</text>
+      <text x="74" y="52" font-size="12" font-weight="bold" fill="#18344c">Python</text>
+    </g>
+    <g transform="translate(0 0)">
+      <rect x="170" y="12" width="148" height="76" rx="12" fill="#fff" stroke="#ccdae7" />
+      <rect x="182" y="28" width="42" height="42" rx="10" fill="#336a9a" />
+      <text x="203" y="54" font-size="17" text-anchor="middle" font-weight="bold" fill="#fff">NP</text>
+      <text x="232" y="52" font-size="12" font-weight="bold" fill="#18344c">NumPy</text>
+    </g>
+    <g transform="translate(0 0)">
+      <rect x="328" y="12" width="148" height="76" rx="12" fill="#fff" stroke="#ccdae7" />
+      <rect x="340" y="28" width="42" height="42" rx="10" fill="#51419b" />
+      <text x="361" y="54" font-size="17" text-anchor="middle" font-weight="bold" fill="#fff">PD</text>
+      <text x="390" y="52" font-size="12" font-weight="bold" fill="#18344c">pandas</text>
+    </g>
+    <g transform="translate(-474 80)">
+      <rect x="486" y="12" width="148" height="76" rx="12" fill="#fff" stroke="#ccdae7" />
+      <rect x="498" y="28" width="42" height="42" rx="10" fill="#b76b1c" />
+      <text x="519" y="54" font-size="17" text-anchor="middle" font-weight="bold" fill="#fff">ML</text>
+      <text x="548" y="52" font-size="12" font-weight="bold" fill="#18344c">scikit-learn</text>
+    </g>
+    <g transform="translate(-474 80)">
+      <rect x="644" y="12" width="148" height="76" rx="12" fill="#fff" stroke="#ccdae7" />
+      <rect x="656" y="28" width="42" height="42" rx="10" fill="#b75b24" />
+      <text x="677" y="54" font-size="17" text-anchor="middle" font-weight="bold" fill="#fff">J</text>
+      <text x="706" y="52" font-size="12" font-weight="bold" fill="#18344c">Jupyter</text>
+    </g>
+    <g transform="translate(-474 80)">
+      <rect x="802" y="12" width="148" height="76" rx="12" fill="#fff" stroke="#ccdae7" />
+      <rect x="814" y="28" width="42" height="42" rx="10" fill="#b83544" />
+      <text x="835" y="54" font-size="17" text-anchor="middle" font-weight="bold" fill="#fff">ST</text>
+      <text x="864" y="52" font-size="12" font-weight="bold" fill="#18344c">Streamlit</text>
+    </g>
+    <g transform="translate(0 80)">
+      <rect x="12" y="92" width="148" height="76" rx="12" fill="#fff" stroke="#ccdae7" />
+      <rect x="24" y="108" width="42" height="42" rx="10" fill="#a95819" />
+      <text x="45" y="134" font-size="17" text-anchor="middle" font-weight="bold" fill="#fff">F</text>
+      <text x="74" y="132" font-size="12" font-weight="bold" fill="#18344c">Fusion 360</text>
+    </g>
+    <g transform="translate(0 80)">
+      <rect x="170" y="92" width="148" height="76" rx="12" fill="#fff" stroke="#ccdae7" />
+      <rect x="182" y="108" width="42" height="42" rx="10" fill="#b65034" />
+      <text x="203" y="134" font-size="17" text-anchor="middle" font-weight="bold" fill="#fff">G</text>
+      <text x="232" y="132" font-size="12" font-weight="bold" fill="#18344c">Git</text>
+    </g>
+    <g transform="translate(0 80)">
+      <rect x="328" y="92" width="148" height="76" rx="12" fill="#fff" stroke="#ccdae7" />
+      <rect x="340" y="108" width="42" height="42" rx="10" fill="#126d9c" />
+      <text x="361" y="134" font-size="17" text-anchor="middle" font-weight="bold" fill="#fff">VS</text>
+      <text x="390" y="132" font-size="12" font-weight="bold" fill="#18344c">VS Code</text>
+    </g>
+    <g transform="translate(-474 160)">
+      <rect x="486" y="92" width="148" height="76" rx="12" fill="#fff" stroke="#ccdae7" />
+      <rect x="498" y="108" width="42" height="42" rx="10" fill="#37536d" />
+      <text x="519" y="134" font-size="17" text-anchor="middle" font-weight="bold" fill="#fff">3D</text>
+      <text x="548" y="132" font-size="12" font-weight="bold" fill="#18344c">Three.js</text>
+    </g>
+    <g transform="translate(-474 160)">
+      <rect x="644" y="92" width="148" height="76" rx="12" fill="#fff" stroke="#ccdae7" />
+      <rect x="656" y="108" width="42" height="42" rx="10" fill="#23547a" />
+      <text x="677" y="134" font-size="12" text-anchor="middle" font-weight="bold" fill="#fff">MCU</text>
+      <text x="706" y="132" font-size="12" font-weight="bold" fill="#18344c">STM32</text>
+    </g>
+    <g transform="translate(-474 160)">
+      <rect x="802" y="92" width="148" height="76" rx="12" fill="#fff" stroke="#ccdae7" />
+      <rect x="814" y="108" width="42" height="42" rx="10" fill="#087e77" />
+      <text x="835" y="134" font-size="12" text-anchor="middle" font-weight="bold" fill="#fff">PLC</text>
+      <text x="864" y="132" font-size="12" font-weight="bold" fill="#18344c">Siemens PLC</text>
+    </g>
+  </g>
+</svg>
