@@ -2,11 +2,14 @@ name: Refresh profile cards
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 4 * * *'
+    - cron: '17 */6 * * *'
   push:
     branches: [main]
     paths:
       - '.github/workflows/profile-cards.yml'
+      - 'scripts/update_achievements.py'
+      - 'scripts/render_trophies.ts'
+      - 'scripts/validate_profile_cards.py'
 permissions:
   contents: write
 concurrency:
@@ -16,30 +19,80 @@ jobs:
   refresh:
     if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - name: Refresh official achievements
+        id: achievements
+        continue-on-error: true
+        run: python3 scripts/update_achievements.py '${{ github.repository_owner }}'
+      - name: Create staging directory
+        run: mkdir -p .profile-refresh
       - name: Generate statistics
+        id: stats
+        continue-on-error: true
         uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
         with:
           card: stats
           options: username=RichWOkello&show_icons=true&theme=radical&hide_rank=false&custom_title=Richard%27s%20GitHub%20Stats
-          path: assets/stats.svg
+          path: .profile-refresh/stats.svg
+          core_version: 2.3.1
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_error: true
       - name: Generate language distribution
+        id: languages
+        continue-on-error: true
         uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
         with:
           card: top-langs
           options: username=RichWOkello&layout=compact&langs_count=6&theme=radical&card_width=320
-          path: assets/top-langs.svg
+          path: .profile-refresh/top-langs.svg
+          core_version: 2.3.1
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_error: true
-      - name: Commit updated cards
+      - name: Validate and publish statistics pair
+        id: stats_validation
+        if: steps.stats.outcome == 'success' && steps.languages.outcome == 'success'
+        continue-on-error: true
+        run: python3 scripts/validate_profile_cards.py stats .profile-refresh assets
+      - name: Check out reviewed trophy renderer
+        id: trophy_source
+        continue-on-error: true
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          repository: ryo-ma/github-profile-trophy
+          ref: 43736b50a82fca73c8df1c81abb40aa03519975c
+          path: .profile-refresh/trophy-source
+          persist-credentials: false
+      - name: Set up Deno
+        id: deno
+        if: steps.trophy_source.outcome == 'success'
+        continue-on-error: true
+        uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
+        with:
+          deno-version: v2.9.9
+      - name: Generate and validate Radical trophies
+        id: trophies
+        if: steps.deno.outcome == 'success'
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          cp scripts/render_trophies.ts .profile-refresh/trophy-source/render_profile.ts
+          deno run --no-config --allow-net=api.github.com --allow-env=GITHUB_TOKEN \
+            --allow-write=.profile-refresh/trophies.svg \
+            .profile-refresh/trophy-source/render_profile.ts '${{ github.repository_owner }}' .profile-refresh/trophies.svg
+          python3 scripts/validate_profile_cards.py trophies .profile-refresh assets
+      - name: Commit validated changes
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add assets/stats.svg assets/top-langs.svg
+          git add -- README.md assets/achievements assets/trophies.svg assets/stats.svg assets/top-langs.svg
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m 'Refresh profile statistics'
+          git commit -m 'Refresh profile achievements, trophies, and statistics'
           git push
+      - name: Report failed refreshes
+        if: always() && (steps.achievements.outcome != 'success' || steps.stats_validation.outcome != 'success' || steps.trophies.outcome != 'success')
+        run: |
+          echo '::error::One or more refreshes failed. Their last successful assets were retained.'
+          exit 1
