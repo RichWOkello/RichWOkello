@@ -1,0 +1,1 @@
+Technology brand glyphs are derived from [Simple Icons](https://simpleicons.org/) (project license CC0-1.0). Individual marks remain subject to their respective owners’ trademark policies. Icon backgrounds, sizing and color treatment are adapted for this profile. Autodesk and Siemens marks represent their broader product families.
