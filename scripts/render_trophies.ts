@@ -1,7 +1,9 @@
 // Run from the pinned github-profile-trophy checkout. Only its renderer is imported.
 import { Card } from "./src/card.ts";
 import { COLORS } from "./src/theme.ts";
+import { TrophyList } from "./src/trophy_list.ts";
 import { UserInfo } from "./src/user_info.ts";
+import { RANK } from "./src/utils.ts";
 
 const [username, output] = Deno.args;
 const token = Deno.env.get("GITHUB_TOKEN");
@@ -130,6 +132,11 @@ const info = UserInfo.fromCombined({
   pullRequests: { totalCount: count(first.prs.issueCount) },
   repositories: { totalCount: repos.length, nodes: repos },
 });
-const card = new Card(["Stars", "Commits", "PullRequest", "Issues", "Followers", "Repositories"], [], 6, 1, 108, 5, 0, false, false);
+const titles = ["Stars", "Commits", "PullRequest", "Issues", "Followers", "Repositories"];
+const earned = new TrophyList(info).getArray.filter((trophy) => trophy.rank !== RANK.UNKNOWN);
+for (const title of ["Experience", "MultiLanguage"]) {
+  if (earned.some((trophy) => trophy.filterTitles.includes(title))) titles.push(title);
+}
+const card = new Card(titles, [], -1, 1, 108, 5, 0, false, false);
 const svg = card.render(info, COLORS.radical).trim().replace(/[\t ]+$/gm, "");
 await Deno.writeTextFile(output, svg + "\n");
