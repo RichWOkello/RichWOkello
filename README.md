@@ -10,9 +10,10 @@
 
 <!-- achievements:start -->
 <p align="center">
+  <a href="https://github.com/RichWOkello?achievement=pull-shark&amp;tab=achievements"><img src="assets/achievements/pull-shark-default-498c279a747d.png" width="52" height="52" alt="Pull Shark" title="Pull Shark" /></a>
   <a href="https://github.com/RichWOkello?achievement=quickdraw&amp;tab=achievements"><img src="assets/achievements/quickdraw-default-39c6aec8ff89.png" width="52" height="52" alt="Quickdraw" title="Quickdraw" /></a>
 </p>
-<p align="center"><sub><a href="https://github.com/RichWOkello?achievement=quickdraw&amp;tab=achievements">Quickdraw</a></sub></p>
+<p align="center"><sub><a href="https://github.com/RichWOkello?achievement=pull-shark&amp;tab=achievements">Pull Shark</a> · <a href="https://github.com/RichWOkello?achievement=quickdraw&amp;tab=achievements">Quickdraw</a></sub></p>
 <!-- achievements:end -->
 
 ---
